@@ -1,0 +1,25 @@
+{
+  "estudiantes": [
+    {
+      "nombre_completo": "Ana García López",
+      "grado": "5to Bachillerato",
+      "seccion": "A",
+      "padre_tutor": "Carlos García",
+      "email_padre": "carlos.garcia@ejemplo.com"
+    },
+    {
+      "nombre_completo": "Diego Cuestas",
+      "grado": "5to Bachillerato",
+      "seccion": "A",
+      "padre_tutor": "Roberto Cuestas",
+      "email_padre": "roberto.cuestas@ejemplo.com"
+    },
+    {
+      "nombre_completo": "María Pérez",
+      "grado": "4to Bachillerato",
+      "seccion": "B",
+      "padre_tutor": "Laura Pérez",
+      "email_padre": "laura.perez@ejemplo.com"
+    }
+  ]
+}

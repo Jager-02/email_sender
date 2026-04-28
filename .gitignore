@@ -1,0 +1,14 @@
+# Entornos virtuales (los dos que se subieron)
+env/
+venv/
+.venv/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Variables de entorno y credenciales
+.env
+credentials.json
+token.json
