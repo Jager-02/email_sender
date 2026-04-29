@@ -1,0 +1,12 @@
+{
+  "estudiantes": [
+    {
+      "nombre_completo": "Ana Virginia Alburez Hernández",
+      "email_estudiante": "alburez.ana@mesoamericano.edu.gt",
+      "grado": "4to Bachillerato",
+      "seccion": "A",
+      "padre_tutor": "Elizabeth Coloma",
+      "email_padre": "selycoloma@gmail.com"
+    }
+  ]
+}

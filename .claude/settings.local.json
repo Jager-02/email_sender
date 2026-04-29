@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(venv/Scripts/python *)",
+      "PowerShell(python --version; python -c \"import pandas; print\\('pandas ok'\\)\")",
+      "PowerShell(python -m pip install python-dotenv openpyxl --quiet)",
+      "PowerShell(Test-NetConnection *)"
+    ]
+  }
+}
