@@ -12,11 +12,12 @@ from tkinter import filedialog, messagebox, scrolledtext, ttk
 
 import pandas as pd
 from dotenv import dotenv_values
+from PIL import Image, ImageTk
 
 from main import (
     _buscar_estudiante,
     cargar_estudiantes,
-    cargar_tareas_auto,
+    cargar_multiples_excels,
     generar_cuerpo_html,
     generar_tabla_html,
 )
@@ -39,6 +40,7 @@ LOG_OK = "#4ade80"
 LOG_WARN = "#fbbf24"
 LOG_ERR = "#f87171"
 LOG_INFO = "#93c5fd"
+BORDER_COLEGIO = "#003366"
 
 
 def _btn(parent, text, command, bg, active_bg, fg="white", **kwargs):
@@ -59,13 +61,15 @@ class App(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Notificador Académico — Colegio Mesoamericano")
-        self.geometry("780x760")
-        self.minsize(700, 680)
+        self.geometry("800x800")
+        self.minsize(700, 720)
         self.configure(bg=BG)
         self.resizable(True, True)
 
         self.log_queue: queue.Queue = queue.Queue()
         self.sending = False
+        self.excel_files: list = []
+        self.logo_photo = None
 
         self._setup_styles()
         self._build_header()
@@ -83,23 +87,47 @@ class App(tk.Tk):
     def _setup_styles(self):
         s = ttk.Style(self)
         s.theme_use("clam")
-        s.configure("TLabelframe", background=PANEL, bordercolor="#cbd5e1")
+        s.configure("TLabelframe", background=PANEL, bordercolor=BORDER_COLEGIO,
+                    relief="ridge", borderwidth=2)
         s.configure("TLabelframe.Label",
-                    background=PANEL, foreground=ACCENT,
+                    background=PANEL, foreground=BORDER_COLEGIO,
                     font=("Segoe UI", 10, "bold"))
         s.configure("Prog.Horizontal.TProgressbar",
-                    troughcolor="#e2e8f0", background="#16a34a", thickness=10)
+                    troughcolor="#e2e8f0", background=ACCENT, thickness=10)
 
     # ── Encabezado ────────────────────────────────────────────────────────────
     def _build_header(self):
-        hdr = tk.Frame(self, bg=HEADER_BG, pady=14)
+        hdr = tk.Frame(self, bg=HEADER_BG, pady=12)
         hdr.pack(fill="x")
-        tk.Label(hdr, text="Colegio Mesoamericano",
+
+        # Intentar cargar el logo
+        logo_img = None
+        logo_path = Path(__file__).parent / "static" / "logo_corto.png"
+        if logo_path.exists():
+            try:
+                img = Image.open(logo_path)
+                img.thumbnail((70, 70), Image.Resampling.LANCZOS)
+                logo_img = ImageTk.PhotoImage(img)
+                self.logo_photo = logo_img
+            except Exception:
+                pass
+
+        # Frame interior con logo y texto
+        inner = tk.Frame(hdr, bg=HEADER_BG)
+        inner.pack()
+
+        if logo_img:
+            logo_lbl = tk.Label(inner, image=logo_img, bg=HEADER_BG)
+            logo_lbl.pack(side="left", padx=(0, 14))
+
+        text_frame = tk.Frame(inner, bg=HEADER_BG)
+        text_frame.pack(side="left")
+        tk.Label(text_frame, text="Colegio Mesoamericano",
                  bg=HEADER_BG, fg=HEADER_FG,
-                 font=("Segoe UI", 16, "bold")).pack()
-        tk.Label(hdr, text="Sistema de Notificación de Tareas Pendientes",
+                 font=("Segoe UI", 16, "bold")).pack(anchor="w")
+        tk.Label(text_frame, text="Sistema de Notificación de Tareas Pendientes",
                  bg=HEADER_BG, fg="#93c5fd",
-                 font=("Segoe UI", 10)).pack()
+                 font=("Segoe UI", 10)).pack(anchor="w", pady=(2, 0))
 
     # ── Sección: Archivos ─────────────────────────────────────────────────────
     def _build_files_section(self):
@@ -108,27 +136,58 @@ class App(tk.Tk):
 
         frame = ttk.LabelFrame(outer, text="  Archivos de entrada", padding=(12, 8))
         frame.pack(fill="x")
-        frame.columnconfigure(1, weight=1)
-
-        self.excel_var = tk.StringVar()
-        self.json_var = tk.StringVar()
-
-        for row, (label, var, cmd) in enumerate([
-            ("Reporte Excel (tareas.xlsx o notas):", self.excel_var, self._browse_excel),
-            ("Base de datos (estudiantes.json):", self.json_var, self._browse_json),
-        ]):
-            tk.Label(frame, text=label, bg=PANEL,
-                     font=("Segoe UI", 9), anchor="w").grid(
-                row=row * 2, column=0, columnspan=3, sticky="w", pady=(6, 2))
-
-            entry = ttk.Entry(frame, textvariable=var, font=("Segoe UI", 9))
-            entry.grid(row=row * 2 + 1, column=0, columnspan=2,
-                       sticky="ew", padx=(0, 6), ipady=4)
-
-            _btn(frame, "Examinar", cmd, BTN_NEUTRAL, BTN_NEUTRAL_ACTIVE,
-                 font=("Segoe UI", 9)).grid(row=row * 2 + 1, column=2, sticky="ew")
-
         frame.columnconfigure(0, weight=1)
+
+        # ── Excel multiarchivo ───────────────────────────────────────────────
+        tk.Label(frame, text="Reportes Excel (puedes agregar múltiples archivos):",
+                 bg=PANEL, font=("Segoe UI", 9), anchor="w").grid(
+            row=0, column=0, columnspan=2, sticky="w", pady=(6, 2))
+
+        list_frame = tk.Frame(frame, bg=PANEL)
+        list_frame.grid(row=1, column=0, columnspan=2, sticky="ew")
+        list_frame.columnconfigure(0, weight=1)
+
+        self.excel_listbox = tk.Listbox(
+            list_frame, height=4, font=("Segoe UI", 8),
+            selectmode="extended", relief="solid", borderwidth=1,
+            bg="#f8fafc", fg="#1e293b", activestyle="dotbox",
+        )
+        self.excel_listbox.grid(row=0, column=0, sticky="ew")
+        lsb = ttk.Scrollbar(list_frame, orient="vertical",
+                             command=self.excel_listbox.yview)
+        self.excel_listbox.configure(yscrollcommand=lsb.set)
+        lsb.grid(row=0, column=1, sticky="ns")
+
+        self.excel_count_lbl = tk.Label(
+            frame, text="0 archivo(s) seleccionado(s)",
+            bg=PANEL, fg="#64748b", font=("Segoe UI", 8), anchor="w",
+        )
+        self.excel_count_lbl.grid(row=2, column=0, sticky="w", pady=(2, 0))
+
+        excel_btn_frame = tk.Frame(frame, bg=PANEL)
+        excel_btn_frame.grid(row=2, column=1, sticky="e", pady=(2, 0))
+        _btn(excel_btn_frame, "Agregar archivos", self._browse_excel,
+             BTN_NEUTRAL, BTN_NEUTRAL_ACTIVE,
+             font=("Segoe UI", 9)).pack(side="left", padx=(0, 6))
+        _btn(excel_btn_frame, "Limpiar lista", self._clear_excel_files,
+             BTN_NEUTRAL, BTN_NEUTRAL_ACTIVE,
+             font=("Segoe UI", 9)).pack(side="left")
+
+        # ── JSON ─────────────────────────────────────────────────────────────
+        tk.Label(frame, text="Base de datos (estudiantes.json):",
+                 bg=PANEL, font=("Segoe UI", 9), anchor="w").grid(
+            row=3, column=0, columnspan=2, sticky="w", pady=(10, 2))
+
+        self.json_var = tk.StringVar()
+        json_row = tk.Frame(frame, bg=PANEL)
+        json_row.grid(row=4, column=0, columnspan=2, sticky="ew")
+        json_row.columnconfigure(0, weight=1)
+        ttk.Entry(json_row, textvariable=self.json_var,
+                  font=("Segoe UI", 9)).grid(
+            row=0, column=0, sticky="ew", padx=(0, 6), ipady=4)
+        _btn(json_row, "Examinar", self._browse_json,
+             BTN_NEUTRAL, BTN_NEUTRAL_ACTIVE,
+             font=("Segoe UI", 9)).grid(row=0, column=1, sticky="e")
 
     # ── Sección: SMTP ─────────────────────────────────────────────────────────
     def _build_smtp_section(self):
@@ -175,6 +234,12 @@ class App(tk.Tk):
         _btn(pwd_frame, "Mostrar", self._toggle_pwd,
              BTN_NEUTRAL, BTN_NEUTRAL_ACTIVE,
              font=("Segoe UI", 9)).grid(row=0, column=1, sticky="e")
+
+        tk.Label(frame, text="Copia (CC) — coordinadora:", bg=PANEL,
+                 font=("Segoe UI", 9)).grid(row=6, column=0, columnspan=3, sticky="w", pady=(8, 2))
+        self.cc_var = tk.StringVar()
+        ttk.Entry(frame, textvariable=self.cc_var, font=("Segoe UI", 9)).grid(
+            row=7, column=0, columnspan=3, sticky="ew", ipady=4)
 
         frame.columnconfigure(0, weight=1)
         frame.columnconfigure(2, weight=0)
@@ -233,10 +298,12 @@ class App(tk.Tk):
     # ── Helpers ───────────────────────────────────────────────────────────────
     def _auto_detect_files(self):
         base = Path(__file__).parent
-        for name, var in [("tareas.xlsx", self.excel_var), ("estudiantes.json", self.json_var)]:
-            candidate = base / name
-            if candidate.exists():
-                var.set(str(candidate))
+        candidate_excel = base / "tareas.xlsx"
+        if candidate_excel.exists():
+            self._add_excel_file(str(candidate_excel))
+        candidate_json = base / "estudiantes.json"
+        if candidate_json.exists():
+            self.json_var.set(str(candidate_json))
 
     def _load_env(self):
         env_path = Path(__file__).parent / ".env"
@@ -258,13 +325,26 @@ class App(tk.Tk):
         self.show_pwd = not self.show_pwd
         self.pwd_entry.config(show="" if self.show_pwd else "●")
 
+    def _add_excel_file(self, path):
+        if path and path not in self.excel_files:
+            self.excel_files.append(path)
+            self.excel_listbox.insert("end", Path(path).name)
+            self.excel_count_lbl.configure(
+                text=f"{len(self.excel_files)} archivo(s) seleccionado(s)"
+            )
+
     def _browse_excel(self):
-        path = filedialog.askopenfilename(
-            title="Seleccionar reporte Excel",
+        paths = filedialog.askopenfilenames(
+            title="Seleccionar reportes Excel",
             filetypes=[("Excel", "*.xlsx *.xls"), ("Todos", "*.*")]
         )
-        if path:
-            self.excel_var.set(path)
+        for path in paths:
+            self._add_excel_file(path)
+
+    def _clear_excel_files(self):
+        self.excel_files.clear()
+        self.excel_listbox.delete(0, "end")
+        self.excel_count_lbl.configure(text="0 archivo(s) seleccionado(s)")
 
     def _browse_json(self):
         path = filedialog.askopenfilename(
@@ -296,36 +376,40 @@ class App(tk.Tk):
         self.after(100, self._poll_log_queue)
 
     def _validate_inputs(self):
-        if not self.excel_var.get():
-            messagebox.showerror("Archivo faltante", "Selecciona el archivo Excel.")
+        if not self.excel_files:
+            messagebox.showerror("Archivos faltantes", "Agrega al menos un archivo Excel.")
             return False
-        if not Path(self.excel_var.get()).exists():
-            messagebox.showerror("Archivo no encontrado", f"No se encontró:\n{self.excel_var.get()}")
+        missing = [p for p in self.excel_files if not Path(p).exists()]
+        if missing:
+            messagebox.showerror(
+                "Archivos no encontrados",
+                "No se encontraron:\n" + "\n".join(missing),
+            )
             return False
         if not self.json_var.get():
             messagebox.showerror("Archivo faltante", "Selecciona la base de datos JSON.")
             return False
         if not Path(self.json_var.get()).exists():
-            messagebox.showerror("Archivo no encontrado", f"No se encontró:\n{self.json_var.get()}")
+            messagebox.showerror(
+                "Archivo no encontrado", f"No se encontró:\n{self.json_var.get()}"
+            )
             return False
         return True
 
     def _load_data(self):
         por_nombre, por_email = cargar_estudiantes(self.json_var.get())
-        df, formato = cargar_tareas_auto(self.excel_var.get())
-        return por_nombre, por_email, df, formato
+        df = cargar_multiples_excels(self.excel_files)
+        return por_nombre, por_email, df
 
     # ── Vista Previa ──────────────────────────────────────────────────────────
     def _preview(self):
         if not self._validate_inputs():
             return
         try:
-            por_nombre, por_email, df, formato = self._load_data()
+            por_nombre, por_email, df = self._load_data()
         except Exception as e:
             messagebox.showerror("Error al leer archivos", str(e))
             return
-
-        label_fmt = "Matriz de notas" if formato == "notas" else "Lista de tareas"
 
         win = tk.Toplevel(self)
         win.title("Vista Previa — Correos a enviar")
@@ -355,7 +439,7 @@ class App(tk.Tk):
         tk.Label(
             info_frame,
             text=(
-                f"Formato: {label_fmt}   "
+                f"Archivos: {len(self.excel_files)}   "
                 f"Con tareas: {len(grupos)}   "
                 f"A enviar: {len(encontrados)}   "
                 f"Sin coincidencia: {len(no_encontrados)}"
@@ -434,19 +518,21 @@ class App(tk.Tk):
 
     def _send_thread(self):
         try:
-            por_nombre, por_email, df, formato = self._load_data()
+            por_nombre, por_email, df = self._load_data()
         except Exception as e:
             self._log(f"ERR   Error al cargar archivos: {e}", "err")
             self._finish_sending()
             return
 
-        label_fmt = "Matriz de notas" if formato == "notas" else "Lista de tareas"
         grupos = list(df.groupby("Clave"))
         total = len(grupos)
         enviados = 0
         omitidos = 0
 
-        self._log(f"INFO  Formato: {label_fmt} — {total} estudiante(s) con tareas.", "info")
+        self._log(
+            f"INFO  {len(self.excel_files)} archivo(s) — {total} estudiante(s) con tareas.",
+            "info",
+        )
         self._log("─" * 52, "dim")
 
         for idx, (clave, grupo) in enumerate(grupos, 1):
@@ -505,11 +591,21 @@ class App(tk.Tk):
         user = self.user_var.get()
         password = self.pwd_var.get()
         try:
-            msg = MIMEMultipart("alternative")
+            from pathlib import Path
+
+            msg = MIMEMultipart("related")
+            msg_alt = MIMEMultipart("alternative")
+            msg.attach(msg_alt)
+
             msg["Subject"] = asunto
             msg["From"] = user
             msg["To"] = destinatario
-            msg.attach(MIMEText(cuerpo_html, "html", "utf-8"))
+            cc = self.cc_var.get().strip()
+            if cc:
+                msg["Cc"] = cc
+
+            msg_alt.attach(MIMEText(cuerpo_html, "html", "utf-8"))
+
             if port == 465:
                 ctx = smtplib.SMTP_SSL(host, port)
             else:
@@ -519,10 +615,14 @@ class App(tk.Tk):
                     server.ehlo()
                     server.starttls()
                 server.login(user, password)
-                server.sendmail(user, destinatario, msg.as_string())
+                recipients = [destinatario] + ([cc] if cc else [])
+                server.sendmail(user, recipients, msg.as_string())
             return True
         except smtplib.SMTPAuthenticationError:
-            self._log("ERR   Autenticación fallida. Revisa usuario y contraseña de aplicación.", "err")
+            self._log(
+                "ERR   Autenticacion fallida. Revisa usuario y contraseña de aplicación.",
+                "err",
+            )
             return False
         except Exception as e:
             self._log(f"ERR   Fallo al enviar a {destinatario}: {e}", "err")

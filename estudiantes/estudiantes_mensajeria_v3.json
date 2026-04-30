@@ -1,0 +1,640 @@
+{
+  "metadatos": {
+    "total": 79,
+    "generacion": "2026-04-30T00:42:02.859Z"
+  },
+  "estudiantes": [
+    {
+      "nombre_completo": "Nazareth Fatima Alejandra Vielman Navas",
+      "email_estudiante": "vielman.nazareth@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "N/A"
+    },
+    {
+      "nombre_completo": "Jose Andres Villacrés López",
+      "email_estudiante": "villacres.joseandres@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "N/A"
+    },
+    {
+      "nombre_completo": "Justin Estuardo Sajcabun Xec",
+      "email_estudiante": "sajcabun.justin@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Ingrid janette Xec",
+      "email_padre": "xec64ingrid23@gmail.com"
+    },
+    {
+      "nombre_completo": "Katerin Yessenia Lopez Canas",
+      "email_estudiante": "lopez.katerin@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Claudia Canas",
+      "email_padre": "claudiacanas358@gmail.com"
+    },
+    {
+      "nombre_completo": "Yenifer Paola Tuyuc Atz",
+      "email_estudiante": "tuyuc.yenifer@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Yenifer Paola Tuyuc Atz",
+      "email_padre": "yeniferpaolatuyucatz@gmail.com"
+    },
+    {
+      "nombre_completo": "Victor Donato Saravia Higueros",
+      "email_estudiante": "saravia.victor@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Invitación Pendiente",
+      "email_padre": "ingridhigueros12@gamell.com"
+    },
+    {
+      "nombre_completo": "Wendy Alexandra Fuentes Tapaz",
+      "email_estudiante": "fuentes.wendy@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Julio Fuentes",
+      "email_padre": "juliofuentes1475@gmail.com"
+    },
+    {
+      "nombre_completo": "Fatima Yesenia Natividad Samol Chalí",
+      "email_estudiante": "samol.fatima@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Invitación Pendiente",
+      "email_padre": "maschgt1856@gmail.com"
+    },
+    {
+      "nombre_completo": "Mónica Alejandra Rodas Castañeda",
+      "email_estudiante": "rodas.monica@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Invitación Pendiente",
+      "email_padre": "reyes.henrya@gmail.com"
+    },
+    {
+      "nombre_completo": "Luna Martirez de la Luz Xajil Roca",
+      "email_estudiante": "xajil.luna@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Celeste Roca",
+      "email_padre": "luluxr@gmail.com"
+    },
+    {
+      "nombre_completo": "Fátima Guadalupe Paxan Sacarias",
+      "email_estudiante": "paxan.fatima@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Carmen Sacarias",
+      "email_padre": "carmensacarias30@gmail.com"
+    },
+    {
+      "nombre_completo": "Lurdes Nataly Fuentes Simaj",
+      "email_estudiante": "fuentes.lurdes@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "avst0891@gmail.com"
+    },
+    {
+      "nombre_completo": "Ana Paola Fátima Gómez Herrera",
+      "email_estudiante": "gomez.ana@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "yomarihm@gmail.com"
+    },
+    {
+      "nombre_completo": "Angel David Urrutia García",
+      "email_estudiante": "urrutia.angel@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "dr.joseurrutia@gmail.com"
+    },
+    {
+      "nombre_completo": "Sofía Valentina Hinestroza Medina",
+      "email_estudiante": "hinestroza.sofia@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Marilyn Medina",
+      "email_padre": "missmarilynmedina@gmail.com"
+    },
+    {
+      "nombre_completo": "Elmar Haroldo Enrique Sarazua Arenas",
+      "email_estudiante": "arenas.elmar@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "crarenas_09@hotmail.com"
+    },
+    {
+      "nombre_completo": "Bony Estephania Tubac García",
+      "email_estudiante": "tubac.bony@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Reyna Tubac",
+      "email_padre": "reynagcshenita@gmail.com"
+    },
+    {
+      "nombre_completo": "Iann Santiago Marroquín Sánchez",
+      "email_estudiante": "marroquin.iann@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Gaby sanchez",
+      "email_padre": "gabysanchez110404@gmail.com"
+    },
+    {
+      "nombre_completo": "Susan Gabriela Oliva Rivera",
+      "email_estudiante": "oliva.susan@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Sandra Vitalina Rivera Perez",
+      "email_padre": "sandravit80@gmail.com"
+    },
+    {
+      "nombre_completo": "Patricio Daniel Chalí López",
+      "email_estudiante": "chali.patriciod@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Imelda López",
+      "email_padre": "climech@gmail.com"
+    },
+    {
+      "nombre_completo": "Heber Haziel Reyes González",
+      "email_estudiante": "reyes.heber@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Henry Reyes",
+      "email_padre": "reyes.henrya@gmail.com"
+    },
+    {
+      "nombre_completo": "Daniela Lucía Carrillo Nistal",
+      "email_estudiante": "carrillo.daniela@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "nistalanaluisa@gmail.com"
+    },
+    {
+      "nombre_completo": "Ramiro Santiago Chávez Monzón",
+      "email_estudiante": "chavez.ramiro@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "B",
+      "padre_tutor": "Carmen Monzon",
+      "email_padre": "carmenmsanchinelli085@gmail.com"
+    },
+    {
+      "nombre_completo": "Anlli Yaneth Lucas Arrevalo",
+      "email_estudiante": "lucas.anlli@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "dianalucas138@gmail.com"
+    },
+    {
+      "nombre_completo": "Jennifer Alejandra Hernández Soto",
+      "email_estudiante": "hernandez.jennifer@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Invitación Pendiente",
+      "email_padre": "leonelherna@gmail.com"
+    },
+    {
+      "nombre_completo": "Pedro Pablo Raúl Escobar Roca",
+      "email_estudiante": "escobar.pedro@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Pedro Escobar",
+      "email_padre": "Peteresco@gmail.com"
+    },
+    {
+      "nombre_completo": "Karen Yessenia Rumpich Elel",
+      "email_estudiante": "rumpich.karen@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "consueloparatodos2000@gmail.com"
+    },
+    {
+      "nombre_completo": "Javier Andrés Barrientos Yoc",
+      "email_estudiante": "barrientos.javier@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "lanijavsan@gmail.com"
+    },
+    {
+      "nombre_completo": "Ashley Scarlett Quemé Chile",
+      "email_estudiante": "queme.ashley@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Reina Leticia Chile",
+      "email_padre": "tijonel.reina@gmail.com"
+    },
+    {
+      "nombre_completo": "Keyra Ximena Barrera Osorio",
+      "email_estudiante": "barrera.keyra@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Invitación Pendiente",
+      "email_padre": "ozori_58@hotmail.com"
+    },
+    {
+      "nombre_completo": "Angie Nayeli España Hernández",
+      "email_estudiante": "espana.angie@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Carlos España",
+      "email_padre": "impresionescaesco@gmail.com"
+    },
+    {
+      "nombre_completo": "Jacobo Barco Santa Cruz",
+      "email_estudiante": "barco.jacobo@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "VIVI MAIL",
+      "email_padre": "barco1765@hotmail.com"
+    },
+    {
+      "nombre_completo": "Brenda Sucely Guadalupe Cúmez Catú",
+      "email_estudiante": "cumez.brenda@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Invitación Pendiente",
+      "email_padre": "catubrenda91@gmail.com"
+    },
+    {
+      "nombre_completo": "Heissell Dian Cesivel Chiquito Navas",
+      "email_estudiante": "chiquito.heissell@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "heisellchiquito@gmail.com"
+    },
+    {
+      "nombre_completo": "Melina Anahí Mux Mijangos",
+      "email_estudiante": "mux.melina@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Invitación Pendiente",
+      "email_padre": "mc20david@yahoo.com"
+    },
+    {
+      "nombre_completo": "Aden Daniel Guzmán Avila",
+      "email_estudiante": "guzman.aden@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Invitación Pendiente",
+      "email_padre": "patricia7avila@gmail.com"
+    },
+    {
+      "nombre_completo": "Pablo Abinadí Avila Ramos",
+      "email_estudiante": "avila.pablo@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Selvin Servando avila Trigueros",
+      "email_padre": "savila@mesoamericano.edu.gt"
+    },
+    {
+      "nombre_completo": "José Joaquín Godoy Barrera",
+      "email_estudiante": "godoy.jose@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Luis René Godoy Jelkmann",
+      "email_padre": "godoyjelkmann@gmail.com"
+    },
+    {
+      "nombre_completo": "Juan Sebastián Luna Castillo",
+      "email_estudiante": "luna.juan@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Francisco Luna",
+      "email_padre": "Franciscoluna2803@gmail.com"
+    },
+    {
+      "nombre_completo": "Junajpu Rolando Catarino Tamup Tuyuc",
+      "email_estudiante": "tamup.junajpu@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Julia Tuyuc",
+      "email_padre": "ctamup@gmail.com"
+    },
+    {
+      "nombre_completo": "Ana Valentina Solano Rivera",
+      "email_estudiante": "solano.ana@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "brenda.rivera0312@gmail.com"
+    },
+    {
+      "nombre_completo": "Abner Enrique Tzún Camey",
+      "email_estudiante": "tzun.abner@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "eftzcam@yahoo.com"
+    },
+    {
+      "nombre_completo": "Nicole Alejandra Urbina Navas",
+      "email_estudiante": "urbina.nicole@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Robin Urbina",
+      "email_padre": "robinurbina@gmail.com"
+    },
+    {
+      "nombre_completo": "Alisson Anabela Charuc Florián",
+      "email_estudiante": "charuc.alisson@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Lisbeth Anabela Florian de Leon",
+      "email_padre": "lisanaflorian@gmail.com"
+    },
+    {
+      "nombre_completo": "Ana Virginia Alburez Hernández",
+      "email_estudiante": "alburez.ana@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Ligia Hernández",
+      "email_padre": "MarynesHD@gmail.com"
+    },
+    {
+      "nombre_completo": "José Andrés Gramajo Ochoa",
+      "email_estudiante": "gramajo.josea@mesoamericano.edu.gt",
+      "grado": "10°",
+      "seccion": "A",
+      "padre_tutor": "Daniela Ochoa",
+      "email_padre": "danielaochoamelgar@gmail.com"
+    },
+    {
+      "nombre_completo": "Rogelio Lorenzo Sunuc Tucuy",
+      "email_estudiante": "sunuc.rogelio@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "N/A"
+    },
+    {
+      "nombre_completo": "Oscar Rodrigo Morales Aragón",
+      "email_estudiante": "morales.oscar@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "milvianaragon9@gmail.com"
+    },
+    {
+      "nombre_completo": "Angel Rene Coc Guerra",
+      "email_estudiante": "coc.angel@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "Lilí Lorena Guerra Martín",
+      "email_padre": "lililorenag@gmail.com"
+    },
+    {
+      "nombre_completo": "Ailin Saray Ordon Chocoj",
+      "email_estudiante": "ordon.ailin@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "juliachocoj691@gmail.com"
+    },
+    {
+      "nombre_completo": "Tijax Cecilia Eugenia Quelex Pú",
+      "email_estudiante": "quelex.tijax@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "quelextubac@yahoo.com"
+    },
+    {
+      "nombre_completo": "Fabrizio Alfredo Chitay Medina",
+      "email_estudiante": "chitay.fabrizio@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "noheliafernanda@gmail.com"
+    },
+    {
+      "nombre_completo": "Natalie Camila Pinzon Rivera",
+      "email_estudiante": "pinzon.natalie@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "gracemarivera01@gmail.com"
+    },
+    {
+      "nombre_completo": "Dydier Josué Zapote Chocoyo",
+      "email_estudiante": "zapote.dydier@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "onesimozapote@gmail.com"
+    },
+    {
+      "nombre_completo": "José Abimael Chocoj Tay",
+      "email_estudiante": "chocoj.jose@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "eleazarchocoj@gmail.com"
+    },
+    {
+      "nombre_completo": "Alexander Juan Emilio Yucuté Palacios",
+      "email_estudiante": "yucute.alexander@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "juanyucute@hotmail.com"
+    },
+    {
+      "nombre_completo": "Jorge Raúl Gómez Palacios",
+      "email_estudiante": "gomez.jorge@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "mpalacios@mesoamericano.edu.gt"
+    },
+    {
+      "nombre_completo": "Linsy Alejandra Díaz Marroquín",
+      "email_estudiante": "diaz.linsy@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "marroquinjeyser@outlook.com"
+    },
+    {
+      "nombre_completo": "Josué Ottoniel Coloma Salazar",
+      "email_estudiante": "coloma.josue@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "V C",
+      "email_padre": "vasnics@gmail.com"
+    },
+    {
+      "nombre_completo": "Fatima Dayana Gomez Ovalle",
+      "email_estudiante": "gomez.dayana@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "Yajaira Maria Ovalle Santizo",
+      "email_padre": "yajairamariaovalle31@gmail.com"
+    },
+    {
+      "nombre_completo": "Jd Natasha Ortega Gomez",
+      "email_estudiante": "ortega.jd@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "dinanoemi4680@gmail.com"
+    },
+    {
+      "nombre_completo": "Luciana Desireé Román Mauricio",
+      "email_estudiante": "roman.luciana@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "Julio Román",
+      "email_padre": "jromanrz@gmail.com"
+    },
+    {
+      "nombre_completo": "Fernanda Yamileth Pirir Socoy",
+      "email_estudiante": "pirir.fernanda@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "B",
+      "padre_tutor": "No asignado",
+      "email_padre": "orfasocoyguatemala@gmail.com"
+    },
+    {
+      "nombre_completo": "Miguelángel Cabrera Meléndez",
+      "email_estudiante": "cabrera.miguelangel@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "Invitación Pendiente",
+      "email_padre": "jccmodonto@gmail.com"
+    },
+    {
+      "nombre_completo": "Anahi Rosmery Ordon Chocoj",
+      "email_estudiante": "ordon.anahi@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "juliachocoj691@gmail.com"
+    },
+    {
+      "nombre_completo": "Alison Andrea Bay Simaj",
+      "email_estudiante": "bay.alison@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "alejandrabaysimaj@gmail.com"
+    },
+    {
+      "nombre_completo": "Diego Sebastián Lemus de León",
+      "email_estudiante": "lemus.diego@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "Cesar Lemus",
+      "email_padre": "cesarlemuslopez@gmail.com"
+    },
+    {
+      "nombre_completo": "Jimena Ester Moran Coronado",
+      "email_estudiante": "moran.jimena@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "Ester Margarita Coronado Reyes",
+      "email_padre": "coronadoester1407@gmail.com"
+    },
+    {
+      "nombre_completo": "Jimena Sofía Batz López",
+      "email_estudiante": "batz.jimena@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "jalfredobj2@gmail.com"
+    },
+    {
+      "nombre_completo": "Sherley Guadalupe Ortega Duarte",
+      "email_estudiante": "ortega.sherley@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "tfortegad@gmail.com"
+    },
+    {
+      "nombre_completo": "Sofía María Elel Grijalva",
+      "email_estudiante": "elel.sofia@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "Denise Grijalva",
+      "email_padre": "bgrijalva@mesoamericano.edu.gt"
+    },
+    {
+      "nombre_completo": "Dania Cristyna Fernanda Chocoj Pumay",
+      "email_estudiante": "chocoj.dania@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "Jorge Chocoj",
+      "email_padre": "jorgechocoj7@gmail.com"
+    },
+    {
+      "nombre_completo": "Daphne Roxana Berduo cardona",
+      "email_estudiante": "berduo.daphne@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "irocape@yahoo.com"
+    },
+    {
+      "nombre_completo": "Andrea Jamileth Chajón Gutiérrez",
+      "email_estudiante": "chajon.andrea@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "Sonia Gutiérrez",
+      "email_padre": "nohemigutiper29@gmail.com"
+    },
+    {
+      "nombre_completo": "Aarón Ibán Osorio Martínez",
+      "email_estudiante": "osorio.aaron@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "No asignado",
+      "email_padre": "mmartinez@mesoamericano.edu.gt"
+    },
+    {
+      "nombre_completo": "Sucely Yamilet Osorio Tohón",
+      "email_estudiante": "osorio.sucely@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "Sara Tohon",
+      "email_padre": "saratohon89@gmail.com"
+    },
+    {
+      "nombre_completo": "David Emiliano Calán Aloy",
+      "email_estudiante": "calan.david@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "Ingrid Calan",
+      "email_padre": "emilseklan@gmail.com"
+    },
+    {
+      "nombre_completo": "Elizabeth Joanna Rodas Leal",
+      "email_estudiante": "rodas.elizabeth@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "Lizbeth Johanna Leal Fuentes",
+      "email_padre": "lleal@mesoamericano.edu.gt"
+    },
+    {
+      "nombre_completo": "Victor Mauricio Cusanero Calán",
+      "email_estudiante": "cusanero.victor@mesoamericano.edu.gt",
+      "grado": "11°",
+      "seccion": "A",
+      "padre_tutor": "Emilse Calan",
+      "email_padre": "Emilseklan@gmail.com"
+    }
+  ]
+}

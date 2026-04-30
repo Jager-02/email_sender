@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import re
@@ -20,6 +21,16 @@ SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
 
 EXCEL_FILE = str(BASE_DIR / "tareas.xlsx")
 JSON_FILE = str(BASE_DIR / "estudiantes.json")
+
+
+def _get_logo_base64():
+    """Returns logo as base64 data URI (no longer used, kept for reference)."""
+    pass
+
+
+def _get_brandon_fonts_css():
+    """Returns Brandon fonts as @font-face CSS (no longer used, kept for reference)."""
+    pass
 
 
 def cargar_estudiantes(json_path):
@@ -225,8 +236,30 @@ def cargar_tareas_auto(excel_path):
     return df, formato
 
 
+def cargar_multiples_excels(excel_paths):
+    """
+    Processes one or more Excel files and returns a combined DataFrame.
+    Adds Fecha_Limite = Fecha_Entrega + 15 days (last day to receive at 20% score).
+    """
+    dfs = []
+    for path in excel_paths:
+        df, _ = cargar_tareas_auto(path)
+        dfs.append(df)
+    if not dfs:
+        return pd.DataFrame(
+            columns=["Clave", "Nombre_Completo", "Curso", "Seccion",
+                     "Actividad", "Fecha_Entrega", "Fecha_Limite"]
+        )
+    combined = pd.concat(dfs, ignore_index=True)
+    combined["Fecha_Limite"] = (
+        pd.to_datetime(combined["Fecha_Entrega"]) + pd.Timedelta(days=15)
+    )
+    return combined
+
+
 def generar_tabla_html(tareas):
     tiene_curso = "Curso" in tareas.columns and tareas["Curso"].notna().any()
+    tiene_limite = "Fecha_Limite" in tareas.columns and tareas["Fecha_Limite"].notna().any()
     filas = ""
     for _, row in tareas.iterrows():
         curso_td = (
@@ -239,25 +272,44 @@ def generar_tabla_html(tareas):
             if pd.notna(row["Fecha_Entrega"])
             else "—"
         )
+        limite_td = ""
+        if tiene_limite:
+            limite = (
+                pd.to_datetime(row["Fecha_Limite"]).strftime("%d/%m/%Y")
+                if pd.notna(row["Fecha_Limite"])
+                else "—"
+            )
+            limite_td = (
+                f"<td style='padding:8px;border:1px solid #ddd;"
+                f"color:#dc2626;font-weight:bold;'>{limite}</td>"
+            )
         filas += f"""
         <tr>
             {curso_td}
-            <td style="padding:8px;border:1px solid #ddd;">{row['Actividad']}</td>
-            <td style="padding:8px;border:1px solid #ddd;">{fecha}</td>
+            <td style="padding:8px;border:1px solid #ddd;font-family:Arial,sans-serif;">{row['Actividad']}</td>
+            <td style="padding:8px;border:1px solid #ddd;font-family:Arial,sans-serif;">{fecha}</td>
+            {limite_td}
         </tr>"""
 
     encabezado_curso = (
-        "<th style='padding:10px;border:1px solid #ddd;'>Curso</th>"
+        "<th style='padding:10px;border:1px solid #ddd;font-weight:bold;'>Curso</th>"
         if tiene_curso
         else ""
     )
+    encabezado_limite = (
+        "<th style='padding:10px;border:1px solid #ddd;"
+        "background-color:#7f1d1d;font-weight:bold;color:white;'>Último día (20%)</th>"
+        if tiene_limite
+        else ""
+    )
     return f"""
-    <table style="border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:14px;">
+    <table style="border-collapse:collapse;width:100%;font-size:14px;font-family:Arial,sans-serif;">
         <thead>
             <tr style="background-color:#003366;color:white;">
                 {encabezado_curso}
-                <th style="padding:10px;border:1px solid #ddd;">Actividad Pendiente</th>
-                <th style="padding:10px;border:1px solid #ddd;">Fecha de Entrega</th>
+                <th style="padding:10px;border:1px solid #ddd;font-weight:bold;">Actividad Pendiente</th>
+                <th style="padding:10px;border:1px solid #ddd;font-weight:bold;">Fecha de Entrega</th>
+                {encabezado_limite}
             </tr>
         </thead>
         <tbody>{filas}</tbody>
@@ -266,28 +318,47 @@ def generar_tabla_html(tareas):
 
 def generar_cuerpo_html(padre_tutor, nombre_alumno, grado, seccion, num_tareas, tabla_html):
     tarea_texto = "tarea" if num_tareas == 1 else "tareas"
+
     return f"""
     <html>
+    <head>
+        <meta charset="utf-8">
+    </head>
     <body style="font-family:Arial,sans-serif;color:#333;max-width:700px;margin:auto;">
         <div style="background-color:#003366;padding:20px;text-align:center;">
-            <h2 style="color:white;margin:0;">Colegio Mesoamericano</h2>
-            <p style="color:#cce0ff;margin:5px 0 0;">Aviso Académico — Tareas Pendientes</p>
+            <h2 style="color:white;margin:0;font-size:22px;font-weight:bold;">
+                Colegio Mesoamericano</h2>
+            <p style="color:#cce0ff;margin:3px 0 0;font-size:11px;">
+                Área de Tecnología — Tareas Pendientes</p>
         </div>
-        <div style="padding:24px;">
-            <p>Estimado/a <strong>{padre_tutor}</strong>,</p>
-            <p>Le informamos que su hijo/a <strong>{nombre_alumno}</strong>, estudiante de
-            <strong>{grado} sección {seccion}</strong>, tiene <strong>{num_tareas} {tarea_texto} pendiente(s)</strong>
-            de entrega:</p>
+        <div style="padding:20px;line-height:1.6;">
+            <p>Estimado/a</strong>,</p>
+            <p>Le informo que su hijo/a <strong>{nombre_alumno}</strong>,
+                estudiante de <strong>{grado} sección {seccion}</strong>,
+                tiene <span style="color:#dc2626;font-weight:bold;">{num_tareas} {tarea_texto} pendiente(s)</span>
+                de entrega:</p>
             {tabla_html}
             <br>
-            <p>Le pedimos coordinar con su hijo/a para que pueda ponerse al día lo antes posible.
-            Ante cualquier consulta, no dude en comunicarse con nosotros.</p>
-            <p style="margin-top:32px;">Atentamente,<br>
-            <strong>Departamento Académico</strong><br>
-            Colegio Mesoamericano</p>
-        </div>
-        <div style="background-color:#f0f0f0;padding:12px;text-align:center;font-size:12px;color:#888;">
-            Este es un mensaje automático. Por favor no responda directamente a este correo.
+            <div style="background-color:#fff7ed;border-left:4px solid #f97316;padding:12px 14px;margin:16px 0;border-radius:4px;">
+                <p style="font-size:13px;color:#7c2d12;margin:0 0 8px;font-weight:bold;">
+                    Nota importante sobre calificación:
+                </p>
+                <p style="font-size:13px;color:#7c2d12;margin:0;line-height:1.5;">
+                    Las tareas entregadas después de la <em>Fecha de Entrega</em> y hasta el <em>Último día</em>
+                    serán recibidas con base en el <strong>Reglamento Interno</strong> del colegio.
+                    Puede consultar más información de las tareas y su calificación en Classroom.
+                </p>
+            </div>
+            <p style="margin-top:16px;">
+                Le pido coordinar con su hijo/a para que pueda ponerse al día lo antes posible.
+                Ante cualquier consulta, no dude en comunicarse conmigo respondiendo directamente este correo.
+            </p>
+            <p style="margin-top:32px;">
+                Atentamente,<br>
+                <strong>Diego Cuestas</strong><br>
+                Profesor de Tecnología<br>
+                Colegio Mesoamericano
+            </p>
         </div>
     </body>
     </html>"""
@@ -295,11 +366,15 @@ def generar_cuerpo_html(padre_tutor, nombre_alumno, grado, seccion, num_tareas, 
 
 def enviar_correo(destinatario, asunto, cuerpo_html):
     try:
-        msg = MIMEMultipart("alternative")
+        msg = MIMEMultipart("related")
+        msg_alt = MIMEMultipart("alternative")
+        msg.attach(msg_alt)
+
         msg["Subject"] = asunto
         msg["From"] = SMTP_USER
         msg["To"] = destinatario
-        msg.attach(MIMEText(cuerpo_html, "html", "utf-8"))
+
+        msg_alt.attach(MIMEText(cuerpo_html, "html", "utf-8"))
 
         if SMTP_PORT == 465:
             ctx = smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT)
